@@ -1,0 +1,68 @@
+<div class="form-container">
+  <h2>{{ editId ? 'Редактирование' : 'Новый товар' }}</h2>
+
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+
+    <!-- Название -->
+    <div class="form-group">
+      <label class="form-label">Название</label>
+      <input
+        formControlName="name"
+        class="form-control"
+        [class.is-invalid]="productForm.get('name')?.touched && productForm.get('name')?.invalid"
+      />
+      @if (productForm.get('name')?.touched && productForm.get('name')?.invalid) {
+        <small class="error-text">
+          @if (productForm.get('name')?.errors?.['required']) { Обязательное поле. }
+          @if (productForm.get('name')?.errors?.['minlength']) { Минимум 3 символа. }
+        </small>
+      }
+    </div>
+
+    <!-- Цена -->
+    <div class="form-group">
+      <label class="form-label">Цена</label>
+      <input
+        formControlName="price"
+        class="form-control"
+        [class.is-invalid]="productForm.get('price')?.touched && productForm.get('price')?.invalid"
+      />
+      @if (productForm.get('price')?.touched && productForm.get('price')?.invalid) {
+        <small class="error-text">
+          @if (productForm.get('price')?.errors?.['required']) { Обязательное поле. }
+          @if (productForm.get('price')?.errors?.['pattern']) { Только цифры. }
+        </small>
+      }
+    </div>
+
+    <!-- Категория -->
+    <div class="form-group">
+      <label class="form-label">Категория</label>
+      <select formControlName="category" class="form-control">
+        <option value="">— выберите —</option>
+        @for (cat of categories; track cat) {
+          <option [value]="cat.name">{{ cat.name }}</option>
+        }
+      </select>
+    </div>
+
+    <!-- Чекбокс наличия -->
+    <div class="form-group checkbox-group">
+      <label class="checkbox-label">
+        <input type="checkbox" formControlName="inStock" />
+        В наличии
+      </label>
+    </div>
+
+    <!-- Сообщение об ошибке -->
+    @if (errorMsg) {
+      <p class="alert-error">{{ errorMsg }}</p>
+    }
+
+    <!-- Кнопка отправки -->
+    <button type="submit" class="btn-submit" [disabled]="productForm.invalid">
+      Сохранить
+    </button>
+
+  </form>
+</div>

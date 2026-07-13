@@ -1,0 +1,33 @@
+<div class="catalog-container">
+  <h2 class="catalog-title">Каталог товаров</h2>
+
+  <div class="catalog-actions">
+    <input [(ngModel)]="search" placeholder="Поиск по названию" class="search-input" />
+    <a routerLink="/products/new" class="btn-add">Добавить товар</a>
+  </div>
+
+  <ul class="product-list">
+    @for (product of filtered(); track product.id) {
+      <li class="product-item">
+        <div class="product-info">
+          <span class="product-name">{{ product.name }}</span>
+          <span class="product-divider">—</span>
+          <span class="product-price">{{ product.price }} ₽</span>
+          <span class="product-category">{{ product.category }}</span>
+
+          <!-- Динамический класс для статуса наличия -->
+          <span [className]="product.inStock ? 'status-in-stock' : 'status-out-of-stock'">
+            ({{ product.inStock ? 'в наличии' : 'нет' }})
+          </span>
+        </div>
+
+        <div class="product-controls">
+          <a [routerLink]="['/products', product.id]" class="btn-edit">Редактировать</a>
+          <button (click)="remove(product.id!)" class="btn-delete">Удалить</button>
+        </div>
+      </li>
+    } @empty {
+      <li class="empty-placeholder">Товары не найдены</li>
+    }
+  </ul>
+</div>

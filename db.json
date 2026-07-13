@@ -1,0 +1,51 @@
+{
+  "products": [
+    {
+      "name": "Смартфон",
+      "price": "23123",
+      "category": "Электроника",
+      "inStock": false,
+      "id": "1"
+    },
+    {
+      "id": "2",
+      "name": "Кроссовки",
+      "price": 7990,
+      "category": "Одежда",
+      "inStock": false
+    },
+    {
+      "name": "dfasd2222",
+      "price": "12222",
+      "category": "Книги",
+      "inStock": true,
+      "id": "mqxCuS0G6SI"
+    },
+    {
+      "name": "fffff",
+      "price": "50000",
+      "category": "",
+      "inStock": false,
+      "id": "26tp7xOoCTI"
+    }
+  ],
+  "categories": [
+    {
+      "name": "Электроника",
+      "id": "1vQzpR8anxE"
+    },
+    {
+      "name": "Одежда",
+      "id": "L_wJhhQ0bDk"
+    },
+    {
+      "name": "Книги",
+      "id": "lzvA2tucLvk"
+    },
+    {
+      "name": "Продукты",
+      "id": "Fe-le9xAYJo"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
